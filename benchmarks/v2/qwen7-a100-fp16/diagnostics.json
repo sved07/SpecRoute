@@ -1,0 +1,52 @@
+{
+  "differences": [
+    {
+      "method": "fixed",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 43,
+      "greedy_id": 825,
+      "observed_id": 279
+    },
+    {
+      "method": "hf_dynamic",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 43,
+      "greedy_id": 825,
+      "observed_id": 279
+    },
+    {
+      "method": "fixed",
+      "prompt": 0,
+      "repeat": 1,
+      "position": 43,
+      "greedy_id": 825,
+      "observed_id": 279
+    },
+    {
+      "method": "hf_dynamic",
+      "prompt": 0,
+      "repeat": 1,
+      "position": 43,
+      "greedy_id": 825,
+      "observed_id": 279
+    },
+    {
+      "method": "fixed",
+      "prompt": 0,
+      "repeat": 2,
+      "position": 43,
+      "greedy_id": 825,
+      "observed_id": 279
+    },
+    {
+      "method": "hf_dynamic",
+      "prompt": 0,
+      "repeat": 2,
+      "position": 43,
+      "greedy_id": 825,
+      "observed_id": 279
+    }
+  ]
+}

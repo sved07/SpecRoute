@@ -1,0 +1,135 @@
+{
+  "profile": {
+    "signature": {
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "dtype": "torch.float16",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "transformers": "4.57.3",
+      "models": [
+        "Qwen/Qwen2.5-7B",
+        "Qwen/Qwen2.5-0.5B"
+      ],
+      "revisions": [
+        "d149729398750b98c0af14eb82c78cfe92750796",
+        "060db6499f32faf8b98477b0a26969ef7d8b9987"
+      ],
+      "attention": [
+        "sdpa",
+        "sdpa"
+      ],
+      "protocol": "sr3-short-v1"
+    },
+    "samples": {
+      "0": [
+        30.736606999880678,
+        30.486698999993678,
+        31.429963999926258
+      ],
+      "2": [
+        35.91385300001093,
+        35.77956099979929,
+        37.107063999883394
+      ],
+      "4": [
+        36.492672999884235,
+        36.41748299992287,
+        37.77712399983102
+      ],
+      "8": [
+        36.21066699997755,
+        36.16991900003086,
+        36.99394199998096
+      ],
+      "draft": [
+        25.27073700002802,
+        24.775188999910824,
+        25.80820000002859
+      ]
+    }
+  },
+  "differences": [
+    {
+      "method": "hf_dynamic",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 43,
+      "expected": 825,
+      "actual": 279
+    },
+    {
+      "method": "hf_dynamic",
+      "prompt": 0,
+      "repeat": 1,
+      "position": 43,
+      "expected": 825,
+      "actual": 279
+    },
+    {
+      "method": "hf_dynamic",
+      "prompt": 0,
+      "repeat": 2,
+      "position": 43,
+      "expected": 825,
+      "actual": 279
+    }
+  ],
+  "restarts": [],
+  "reasons": [
+    {
+      "method": "adaptive",
+      "adaptive": "747",
+      "budget": "0",
+      "cooldown": "0",
+      "draft": "0",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "unprofitable": "0"
+    },
+    {
+      "method": "greedy",
+      "adaptive": "0",
+      "budget": "0",
+      "cooldown": "0",
+      "draft": "0",
+      "greedy": "1050",
+      "low_return": "0",
+      "probe": "0",
+      "unprofitable": "0"
+    },
+    {
+      "method": "v2",
+      "adaptive": "0",
+      "budget": "12",
+      "cooldown": "604",
+      "draft": "9",
+      "greedy": "0",
+      "low_return": "125",
+      "probe": "114",
+      "unprofitable": "0"
+    },
+    {
+      "method": "v3_guard",
+      "adaptive": "0",
+      "budget": "24",
+      "cooldown": "0",
+      "draft": "0",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "unprofitable": "1026"
+    },
+    {
+      "method": "v3_route",
+      "adaptive": "0",
+      "budget": "24",
+      "cooldown": "0",
+      "draft": "0",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "unprofitable": "1026"
+    }
+  ]
+}

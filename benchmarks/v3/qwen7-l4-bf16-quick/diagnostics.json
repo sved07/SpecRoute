@@ -1,0 +1,199 @@
+{
+  "profile": {
+    "signature": {
+      "gpu": "NVIDIA L4",
+      "dtype": "torch.bfloat16",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "transformers": "4.57.3",
+      "models": [
+        "Qwen/Qwen2.5-7B",
+        "Qwen/Qwen2.5-0.5B"
+      ],
+      "revisions": [
+        "d149729398750b98c0af14eb82c78cfe92750796",
+        "060db6499f32faf8b98477b0a26969ef7d8b9987"
+      ],
+      "attention": [
+        "sdpa",
+        "sdpa"
+      ],
+      "protocol": "sr3-short-v1"
+    },
+    "samples": {
+      "0": [
+        59.21324700000241,
+        59.0182299999924,
+        59.4850799999449
+      ],
+      "2": [
+        63.86900600000445,
+        63.52270800005044,
+        63.55139599997983
+      ],
+      "4": [
+        64.35288900001979,
+        64.16066999997838,
+        64.17749699994602
+      ],
+      "8": [
+        64.36031499993078,
+        63.94051499989928,
+        64.28354299998773
+      ],
+      "draft": [
+        26.336993999962033,
+        26.044733000048836,
+        25.744576999954916
+      ]
+    }
+  },
+  "differences": [
+    {
+      "method": "v3_route",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 51,
+      "expected": 11,
+      "actual": 13
+    },
+    {
+      "method": "v2",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 51,
+      "expected": 11,
+      "actual": 13
+    },
+    {
+      "method": "hf_dynamic",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 51,
+      "expected": 11,
+      "actual": 13
+    },
+    {
+      "method": "adaptive",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 51,
+      "expected": 11,
+      "actual": 13
+    },
+    {
+      "method": "v2",
+      "prompt": 1,
+      "repeat": 0,
+      "position": 27,
+      "expected": 498,
+      "actual": 1128
+    },
+    {
+      "method": "adaptive",
+      "prompt": 1,
+      "repeat": 0,
+      "position": 14,
+      "expected": 323,
+      "actual": 311
+    },
+    {
+      "method": "hf_dynamic",
+      "prompt": 1,
+      "repeat": 0,
+      "position": 27,
+      "expected": 498,
+      "actual": 1128
+    },
+    {
+      "method": "v3_route",
+      "prompt": 1,
+      "repeat": 0,
+      "position": 27,
+      "expected": 498,
+      "actual": 1128
+    }
+  ],
+  "restarts": [
+    {
+      "method": "v3_guard",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 51,
+      "restart_ms": 3835.3477699999985,
+      "prefix_difference": 51,
+      "final_match": true
+    },
+    {
+      "method": "v3_guard",
+      "prompt": 1,
+      "repeat": 0,
+      "position": 14,
+      "restart_ms": 3846.4224430000513,
+      "prefix_difference": null,
+      "final_match": true
+    }
+  ],
+  "reasons": [
+    {
+      "method": "adaptive",
+      "adaptive": "90",
+      "budget": "0",
+      "cooldown": "0",
+      "draft": "0",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "retired": "0",
+      "unprofitable": "0"
+    },
+    {
+      "method": "greedy",
+      "adaptive": "0",
+      "budget": "0",
+      "cooldown": "0",
+      "draft": "0",
+      "greedy": "128",
+      "low_return": "0",
+      "probe": "0",
+      "retired": "0",
+      "unprofitable": "0"
+    },
+    {
+      "method": "v2",
+      "adaptive": "0",
+      "budget": "1",
+      "cooldown": "32",
+      "draft": "12",
+      "greedy": "0",
+      "low_return": "15",
+      "probe": "17",
+      "retired": "0",
+      "unprofitable": "0"
+    },
+    {
+      "method": "v3_guard",
+      "adaptive": "0",
+      "budget": "0",
+      "cooldown": "0",
+      "draft": "9",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "retired": "9",
+      "unprofitable": "34"
+    },
+    {
+      "method": "v3_route",
+      "adaptive": "0",
+      "budget": "2",
+      "cooldown": "0",
+      "draft": "9",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "retired": "44",
+      "unprofitable": "45"
+    }
+  ]
+}

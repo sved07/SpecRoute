@@ -1,0 +1,6 @@
+method,rounds,drafted,accepted,bypass_pct,accept_pct
+adaptive,25,12,11,76.0,91.66666666666667
+greedy,36,0,0,100.0,
+v2,25,12,11,76.0,91.66666666666667
+v3_guard,36,0,0,100.0,
+v3_route,36,0,0,100.0,

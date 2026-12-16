@@ -1,0 +1,255 @@
+{
+  "profile": {
+    "signature": {
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "dtype": "torch.bfloat16",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "transformers": "4.57.3",
+      "models": [
+        "Qwen/Qwen2.5-7B",
+        "Qwen/Qwen2.5-0.5B"
+      ],
+      "revisions": [
+        "d149729398750b98c0af14eb82c78cfe92750796",
+        "060db6499f32faf8b98477b0a26969ef7d8b9987"
+      ],
+      "attention": [
+        "sdpa",
+        "sdpa"
+      ],
+      "protocol": "sr3-short-v1"
+    },
+    "samples": {
+      "0": [
+        30.99677000000156,
+        31.061797999996088,
+        30.91203500000006
+      ],
+      "2": [
+        35.873724999987644,
+        36.85083299998837,
+        36.026956999990034
+      ],
+      "4": [
+        36.77865299999894,
+        36.69221100000186,
+        36.837031999994
+      ],
+      "8": [
+        36.13864199999739,
+        38.05823400000463,
+        35.82678000000783
+      ],
+      "draft": [
+        26.378703000006,
+        25.604038000011542,
+        25.246605999996063
+      ]
+    }
+  },
+  "differences": [
+    {
+      "method": "v2",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 57,
+      "expected": 1084,
+      "actual": 576
+    },
+    {
+      "method": "adaptive",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 57,
+      "expected": 1084,
+      "actual": 576
+    },
+    {
+      "method": "adaptive",
+      "prompt": 4,
+      "repeat": 0,
+      "position": 51,
+      "expected": 13,
+      "actual": 11
+    },
+    {
+      "method": "v2",
+      "prompt": 5,
+      "repeat": 0,
+      "position": 14,
+      "expected": 311,
+      "actual": 323
+    },
+    {
+      "method": "hf_dynamic",
+      "prompt": 5,
+      "repeat": 0,
+      "position": 22,
+      "expected": 279,
+      "actual": 1105
+    },
+    {
+      "method": "adaptive",
+      "prompt": 5,
+      "repeat": 0,
+      "position": 14,
+      "expected": 311,
+      "actual": 323
+    },
+    {
+      "method": "adaptive",
+      "prompt": 0,
+      "repeat": 1,
+      "position": 57,
+      "expected": 1084,
+      "actual": 576
+    },
+    {
+      "method": "v2",
+      "prompt": 0,
+      "repeat": 1,
+      "position": 57,
+      "expected": 1084,
+      "actual": 576
+    },
+    {
+      "method": "v2",
+      "prompt": 2,
+      "repeat": 1,
+      "position": 63,
+      "expected": 2790,
+      "actual": 419
+    },
+    {
+      "method": "adaptive",
+      "prompt": 4,
+      "repeat": 1,
+      "position": 51,
+      "expected": 13,
+      "actual": 11
+    },
+    {
+      "method": "v2",
+      "prompt": 5,
+      "repeat": 1,
+      "position": 14,
+      "expected": 311,
+      "actual": 323
+    },
+    {
+      "method": "hf_dynamic",
+      "prompt": 5,
+      "repeat": 1,
+      "position": 22,
+      "expected": 279,
+      "actual": 1105
+    },
+    {
+      "method": "adaptive",
+      "prompt": 5,
+      "repeat": 1,
+      "position": 14,
+      "expected": 311,
+      "actual": 323
+    },
+    {
+      "method": "adaptive",
+      "prompt": 0,
+      "repeat": 2,
+      "position": 57,
+      "expected": 1084,
+      "actual": 576
+    },
+    {
+      "method": "v2",
+      "prompt": 0,
+      "repeat": 2,
+      "position": 57,
+      "expected": 1084,
+      "actual": 576
+    },
+    {
+      "method": "v2",
+      "prompt": 5,
+      "repeat": 2,
+      "position": 14,
+      "expected": 311,
+      "actual": 323
+    },
+    {
+      "method": "hf_dynamic",
+      "prompt": 5,
+      "repeat": 2,
+      "position": 22,
+      "expected": 279,
+      "actual": 1105
+    },
+    {
+      "method": "adaptive",
+      "prompt": 5,
+      "repeat": 2,
+      "position": 14,
+      "expected": 311,
+      "actual": 323
+    }
+  ],
+  "restarts": [],
+  "reasons": [
+    {
+      "method": "adaptive",
+      "adaptive": "753",
+      "budget": "0",
+      "cooldown": "0",
+      "draft": "0",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "unprofitable": "0"
+    },
+    {
+      "method": "greedy",
+      "adaptive": "0",
+      "budget": "0",
+      "cooldown": "0",
+      "draft": "0",
+      "greedy": "1095",
+      "low_return": "0",
+      "probe": "0",
+      "unprofitable": "0"
+    },
+    {
+      "method": "v2",
+      "adaptive": "0",
+      "budget": "12",
+      "cooldown": "660",
+      "draft": "1",
+      "greedy": "0",
+      "low_return": "124",
+      "probe": "111",
+      "unprofitable": "0"
+    },
+    {
+      "method": "v3_guard",
+      "adaptive": "0",
+      "budget": "30",
+      "cooldown": "0",
+      "draft": "0",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "unprofitable": "1065"
+    },
+    {
+      "method": "v3_route",
+      "adaptive": "0",
+      "budget": "30",
+      "cooldown": "0",
+      "draft": "0",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "unprofitable": "1065"
+    }
+  ]
+}

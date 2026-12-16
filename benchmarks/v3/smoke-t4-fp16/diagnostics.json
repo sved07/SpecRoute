@@ -1,0 +1,105 @@
+{
+  "profile": {
+    "signature": {
+      "gpu": "Tesla T4",
+      "dtype": "torch.float16",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "transformers": "4.57.3",
+      "models": [
+        "HuggingFaceTB/SmolLM-360M",
+        "HuggingFaceTB/SmolLM-135M"
+      ],
+      "revisions": [
+        "59f7ef243ee09a72cbc14cb054393a3e3b771d41",
+        "1d461723eec654e65efdc40cf49301c89c0c92f4"
+      ],
+      "attention": [
+        "sdpa",
+        "sdpa"
+      ],
+      "protocol": "sr3-short-v1"
+    },
+    "samples": {
+      "0": [
+        62.712266000289674,
+        60.088108999934775,
+        66.50905599963153
+      ],
+      "2": [
+        152.99108999988675,
+        112.23046300028727,
+        37.902069999745436
+      ],
+      "4": [
+        106.05091200022798,
+        134.83580499996606,
+        37.963632000355574
+      ],
+      "8": [
+        74.5757939998839,
+        79.83104300001287,
+        41.20312199984255
+      ],
+      "draft": [
+        69.59173399991414,
+        55.41573000027711,
+        29.942114999812475
+      ]
+    }
+  },
+  "differences": [],
+  "restarts": [],
+  "reasons": [
+    {
+      "method": "adaptive",
+      "adaptive": "25",
+      "budget": "0",
+      "cost_gate": "0",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "unprofitable": "0"
+    },
+    {
+      "method": "greedy",
+      "adaptive": "0",
+      "budget": "0",
+      "cost_gate": "0",
+      "greedy": "36",
+      "low_return": "0",
+      "probe": "0",
+      "unprofitable": "0"
+    },
+    {
+      "method": "v2",
+      "adaptive": "0",
+      "budget": "3",
+      "cost_gate": "1",
+      "greedy": "0",
+      "low_return": "15",
+      "probe": "6",
+      "unprofitable": "0"
+    },
+    {
+      "method": "v3_guard",
+      "adaptive": "0",
+      "budget": "6",
+      "cost_gate": "0",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "unprofitable": "30"
+    },
+    {
+      "method": "v3_route",
+      "adaptive": "0",
+      "budget": "6",
+      "cost_gate": "0",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "unprofitable": "30"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "profile": {
+    "signature": {
+      "gpu": "NVIDIA L4",
+      "dtype": "torch.float16",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "transformers": "4.57.3",
+      "models": [
+        "Qwen/Qwen2.5-7B",
+        "Qwen/Qwen2.5-0.5B"
+      ],
+      "revisions": [
+        "d149729398750b98c0af14eb82c78cfe92750796",
+        "060db6499f32faf8b98477b0a26969ef7d8b9987"
+      ],
+      "attention": [
+        "sdpa",
+        "sdpa"
+      ],
+      "protocol": "sr3-short-v1"
+    },
+    "samples": {
+      "0": [
+        58.94705899993369,
+        58.79136799990192,
+        58.93602999992709
+      ],
+      "2": [
+        63.201316000004226,
+        63.00582900007612,
+        63.21839700001419
+      ],
+      "4": [
+        63.65775200004009,
+        63.681063999979415,
+        63.85566000005838
+      ],
+      "8": [
+        63.61136400005307,
+        63.4695080000256,
+        63.813331000005746
+      ],
+      "draft": [
+        26.32489200004784,
+        26.052561000028618,
+        26.436759000034726
+      ]
+    }
+  },
+  "differences": [
+    {
+      "method": "v3_route",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 43,
+      "expected": 279,
+      "actual": 825
+    },
+    {
+      "method": "v2",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 57,
+      "expected": 1084,
+      "actual": 576
+    },
+    {
+      "method": "hf_dynamic",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 43,
+      "expected": 279,
+      "actual": 825
+    },
+    {
+      "method": "adaptive",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 43,
+      "expected": 279,
+      "actual": 825
+    },
+    {
+      "method": "v3_route",
+      "prompt": 0,
+      "repeat": 1,
+      "position": 43,
+      "expected": 279,
+      "actual": 825
+    },
+    {
+      "method": "hf_dynamic",
+      "prompt": 0,
+      "repeat": 1,
+      "position": 43,
+      "expected": 279,
+      "actual": 825
+    },
+    {
+      "method": "adaptive",
+      "prompt": 0,
+      "repeat": 1,
+      "position": 43,
+      "expected": 279,
+      "actual": 825
+    },
+    {
+      "method": "v2",
+      "prompt": 0,
+      "repeat": 1,
+      "position": 57,
+      "expected": 1084,
+      "actual": 576
+    },
+    {
+      "method": "adaptive",
+      "prompt": 0,
+      "repeat": 2,
+      "position": 43,
+      "expected": 279,
+      "actual": 825
+    },
+    {
+      "method": "v2",
+      "prompt": 0,
+      "repeat": 2,
+      "position": 57,
+      "expected": 1084,
+      "actual": 576
+    },
+    {
+      "method": "hf_dynamic",
+      "prompt": 0,
+      "repeat": 2,
+      "position": 43,
+      "expected": 279,
+      "actual": 825
+    },
+    {
+      "method": "v3_route",
+      "prompt": 0,
+      "repeat": 2,
+      "position": 43,
+      "expected": 279,
+      "actual": 825
+    }
+  ],
+  "restarts": [
+    {
+      "method": "v3_guard",
+      "prompt": 0,
+      "repeat": 0,
+      "position": 30,
+      "restart_ms": 3844.7597489999907,
+      "prefix_difference": null,
+      "final_match": true
+    },
+    {
+      "method": "v3_guard",
+      "prompt": 3,
+      "repeat": 0,
+      "position": 1,
+      "restart_ms": 3856.6039539999792,
+      "prefix_difference": null,
+      "final_match": true
+    },
+    {
+      "method": "v3_guard",
+      "prompt": 0,
+      "repeat": 1,
+      "position": 30,
+      "restart_ms": 3850.5323020000333,
+      "prefix_difference": null,
+      "final_match": true
+    },
+    {
+      "method": "v3_guard",
+      "prompt": 3,
+      "repeat": 1,
+      "position": 1,
+      "restart_ms": 3845.3386830000227,
+      "prefix_difference": null,
+      "final_match": true
+    },
+    {
+      "method": "v3_guard",
+      "prompt": 0,
+      "repeat": 2,
+      "position": 30,
+      "restart_ms": 3848.426879000044,
+      "prefix_difference": null,
+      "final_match": true
+    },
+    {
+      "method": "v3_guard",
+      "prompt": 3,
+      "repeat": 2,
+      "position": 1,
+      "restart_ms": 3852.9164049999736,
+      "prefix_difference": null,
+      "final_match": true
+    }
+  ],
+  "reasons": [
+    {
+      "method": "adaptive",
+      "adaptive": "598",
+      "budget": "0",
+      "cooldown": "0",
+      "draft": "0",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "retired": "0",
+      "unprofitable": "0"
+    },
+    {
+      "method": "greedy",
+      "adaptive": "0",
+      "budget": "0",
+      "cooldown": "0",
+      "draft": "0",
+      "greedy": "1050",
+      "low_return": "0",
+      "probe": "0",
+      "retired": "0",
+      "unprofitable": "0"
+    },
+    {
+      "method": "v2",
+      "adaptive": "0",
+      "budget": "9",
+      "cooldown": "282",
+      "draft": "114",
+      "greedy": "0",
+      "low_return": "120",
+      "probe": "114",
+      "retired": "0",
+      "unprofitable": "0"
+    },
+    {
+      "method": "v3_guard",
+      "adaptive": "0",
+      "budget": "12",
+      "cooldown": "0",
+      "draft": "78",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "retired": "147",
+      "unprofitable": "327"
+    },
+    {
+      "method": "v3_route",
+      "adaptive": "0",
+      "budget": "24",
+      "cooldown": "0",
+      "draft": "78",
+      "greedy": "0",
+      "low_return": "0",
+      "probe": "0",
+      "retired": "199",
+      "unprofitable": "554"
+    }
+  ]
+}
