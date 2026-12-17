@@ -1,6 +1,8 @@
 # SpecRoute
 
+[![PyPI](https://img.shields.io/pypi/v/specroute)](https://pypi.org/project/specroute/)
 [![CPU checks](https://github.com/sved07/SpecRoute/actions/workflows/checks.yml/badge.svg)](https://github.com/sved07/SpecRoute/actions/workflows/checks.yml)
+[![CLI smoke](https://github.com/sved07/SpecRoute/actions/workflows/cli-smoke.yml/badge.svg)](https://github.com/sved07/SpecRoute/actions/workflows/cli-smoke.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Release](https://img.shields.io/github/v/release/sved07/SpecRoute)](https://github.com/sved07/SpecRoute/releases/latest)
@@ -10,13 +12,43 @@
 
 When is speculative decoding worth its cost? SpecRoute is a Python research package for single-request, greedy LLM inference. It uses measured GPU timings to decide whether to run a smaller draft model, reuse a matching token sequence, or continue with the target alone. Recovery-aware routing and numerical safeguards aim to limit the cost and output divergence of unsuccessful speculation.
 
-[Benchmark report](benchmarks/README.md) · [Colab notebook](notebooks/SpecRoute_V3_2.ipynb) · [Algorithm](docs/v3_2.md) · [Decoder source](src/specroute/decoder.py)
+[PyPI package](https://pypi.org/project/specroute/) · [Benchmark report](benchmarks/README.md) · [Colab notebook](notebooks/SpecRoute_V3_2.ipynb) · [Algorithm](docs/v3_2.md) · [Decoder source](src/specroute/decoder.py)
 
 | Best observed generation speedup | Best calibration-inclusive time reduction | Exact sequence matches | Timed evaluations |
 | :---: | :---: | :---: | :---: |
 | **1.77×** | **37.38%** | **342/342** | **1,368** |
 
 The best speedup is relative to Hugging Face greedy decoding on eight deliberately repetitive Qwen2.5-7B prompts on an NVIDIA L4 (FP16). Exact matches combine two SpecRoute policies, each evaluated on 171 requests, including repeated prompts. These are observed results, not universal guarantees.
+
+## Installation
+
+Python 3.10 or newer is required. Use a fresh virtual environment to avoid dependency conflicts.
+
+Install the published package from [PyPI](https://pypi.org/project/specroute/):
+
+```bash
+python -m pip install specroute
+```
+
+To reproduce the v1.0.1 package specifically:
+
+```bash
+python -m pip install specroute==1.0.1
+```
+
+Check the installed version and public decoder imports:
+
+```bash
+python -c "from importlib.metadata import version; from specroute import RiskPolicy, decode_budgeted; print(version('specroute'))"
+```
+
+The base package does not require PyTorch or Transformers. For Hugging Face model integration, install a compatible PyTorch build for your hardware and then install the optional model dependencies:
+
+```bash
+python -m pip install "specroute[models]==1.0.1"
+```
+
+The model extra pins Transformers 4.57.3 and its companion libraries for reproducibility. Use a dedicated environment rather than changing the dependencies of an existing Colab installation. To run the benchmark CLI, examples, or archive verifier, clone the repository as described below; those scripts and the benchmark evidence are not part of the PyPI package API.
 
 ## Architecture
 
@@ -118,7 +150,7 @@ Only 19 of 95 requests that attempted speculation completed with speculative wor
 
 See the [benchmark report](benchmarks/README.md) for detailed results and methodology.
 
-## Quick start without a GPU
+## Development quick start without a GPU
 
 Use Python 3.10+ in a fresh environment. From the repository root:
 
@@ -170,7 +202,7 @@ The [model-only and hybrid policies](src/specroute/budgeted.py) share a [cache b
 ## Repository layout
 
 ```text
-.github/workflows/     Automated CPU checks
+.github/workflows/     CPU checks, CLI smoke validation and PyPI publishing
 benchmarks/            Original exports, results and verification hashes
 docs/                  Algorithm documentation
 examples/              Offline example
@@ -188,7 +220,7 @@ Performance depends on hardware, precision, model pairing and workload. Recovery
 
 ## Development and reproducibility
 
-Package 1.0.1 is the packaging and reproducibility update to the initial repository snapshot; V3.2 identifies the experimental policy. Edit the Python modules first. Mirror decoder changes in the notebook and run the audit before submitting changes. Frozen notebook results are not new measurements of the Python CLI. Keep new runs separate from the archived exports.
+Package 1.0.1 is the packaging and reproducibility update to the initial repository snapshot; V3.2 identifies the experimental policy. See the [changelog](CHANGELOG.md) for release changes. Distribution builds are checked before publication through the GitHub Actions PyPI publishing workflow. Edit the Python modules first. Mirror decoder changes in the notebook and run the audit before submitting changes. Frozen notebook results are not new measurements of the Python CLI. Keep new runs separate from the archived exports.
 
 ## Citation
 
