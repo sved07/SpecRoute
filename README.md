@@ -50,6 +50,17 @@ python -m pip install "specroute[models]==1.0.1"
 
 The model extra pins Transformers 4.57.3 and its companion libraries for reproducibility. Use a dedicated environment rather than changing the dependencies of an existing Colab installation. To run the benchmark CLI, examples, or archive verifier, clone the repository as described below; those scripts and the benchmark evidence are not part of the PyPI package API.
 
+## Documentation
+
+| I want to… | Guide |
+|---|---|
+| Run my first decoder call and interpret its trace | [Python API](docs/API.md) |
+| Understand routing, checkpoints and recovery | [V3.2 algorithm](docs/v3_2.md) |
+| Reproduce the results | [Benchmark report](benchmarks/README.md) · [CLI validation](benchmarks/validation/README.md) |
+| Fix installation, CUDA or export errors | [Troubleshooting](docs/TROUBLESHOOTING.md) |
+| Run tests or submit a change | [Contributing](CONTRIBUTING.md) |
+| Publish a new package version | [Maintainer release guide](docs/RELEASING.md) |
+
 ## Architecture
 
 ```mermaid
