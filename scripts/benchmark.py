@@ -388,7 +388,8 @@ def run(mode, ids, size):
 
 # Paired runner
 import zipfile
-stem = 'SpecRoute_V3_2_'+preset+'_'+gpu.replace(' ','_')+'_'+precision+'_'+workload+'_'+time.strftime('%Y%m%d_%H%M%S')
+actual_precision = {torch.float32: 'fp32', torch.float16: 'fp16', torch.bfloat16: 'bf16'}[dtype]
+stem = 'SpecRoute_V3_2_'+preset+'_'+gpu.replace(' ','_')+'_'+actual_precision+'_'+workload+'_'+time.strftime('%Y%m%d_%H%M%S')
 checkpoint = Path(stem+'.jsonl')
 print('Partial results:',checkpoint)
 rng = random.Random(37)
