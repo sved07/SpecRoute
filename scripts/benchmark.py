@@ -25,7 +25,7 @@ os.chdir(cli.output)
 
 from time import perf_counter
 from specroute import HFBackend, RiskPolicy, decode, decode_budgeted, decode_checkpoint
-from specroute.budgeted import V32_MODES, SIZES
+from specroute.budgeted import V32_MODES, SIZES, lookup_tokens
 from specroute.checkpoint import V31_MODES
 from specroute.decoder import V3_MODES
 
