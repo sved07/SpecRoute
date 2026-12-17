@@ -157,7 +157,7 @@ python scripts/benchmark.py --preset qwen7 --precision fp16 --workload lookup
 
 The runner downloads both models and writes results to `outputs/`. Qwen7 requires a CUDA GPU with at least 22 GiB total VRAM; choose an L4 or A100. Only smoke supports CPU fallback, which uses FP32. See the [reproduction details](benchmarks/README.md) before comparing hardware.
 
-The archived GPU measurements were generated with the notebook, not the packaged CLI. Independent GPU validation of the CLI remains pending.
+The archived GPU measurements were generated with the notebook, not the packaged CLI. The packaged CLI has completed separate CPU (FP32) and Tesla T4 (FP16) smoke runs, each with 24/24 exact matches across eight methods (48/48 combined, including reference rows). Both raw CLI archives are available. See [CLI validation](benchmarks/validation/README.md). These short runs do not establish general speedup or exercise all speculative recovery paths.
 
 ## How routing works
 
@@ -188,11 +188,11 @@ Performance depends on hardware, precision, model pairing and workload. Recovery
 
 ## Development and reproducibility
 
-Package 1.0.0 identifies the initial repository snapshot; V3.2 identifies the experimental policy. Edit the Python modules first. Mirror decoder changes in the notebook and run the audit before submitting changes. Frozen notebook results are not new measurements of the Python CLI. Keep new runs separate from the archived exports.
+Package 1.0.1 is the packaging and reproducibility update to the initial repository snapshot; V3.2 identifies the experimental policy. Edit the Python modules first. Mirror decoder changes in the notebook and run the audit before submitting changes. Frozen notebook results are not new measurements of the Python CLI. Keep new runs separate from the archived exports.
 
 ## Citation
 
-If you use SpecRoute in research, please cite the version you used. The initial software release can be cited as:
+If you use SpecRoute in research, please cite the version you used. See [CITATION.cff](CITATION.cff). The initial software release can be cited as:
 
 ```bibtex
 @misc{vedula2026specroute,

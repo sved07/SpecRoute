@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use SpecRoute in your research, please cite this software."
+title: "SpecRoute: Hardware-Aware Adaptive Speculative Decoding for LLM Inference"
+authors:
+  - family-names: Vedula
+    given-names: Swaroop
+version: 1.0.1
+license: Apache-2.0
+repository-code: "https://github.com/sved07/SpecRoute"
+type: software
