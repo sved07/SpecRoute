@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -9,7 +9,8 @@ description = "Cost-aware greedy speculative decoding and KV-cache replay experi
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [{name = "Swaroop Vedula"}]
-license = {file = "LICENSE"}
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 keywords = ["llm", "speculative-decoding", "inference-optimization", "pytorch", "transformers", "kv-cache"]
 classifiers = ["Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Artificial Intelligence"]
 
